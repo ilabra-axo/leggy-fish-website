@@ -1,0 +1,15 @@
+# Safety net while the deployer is being built: the same clean install,
+# build and check the deployer runs, on Linux, for every push.
+name: check
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check

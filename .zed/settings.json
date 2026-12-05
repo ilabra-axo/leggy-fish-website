@@ -1,0 +1,16 @@
+// Project settings for Zed. https://zed.dev/docs/configuring-zed
+{
+  "tab_size": 2,
+  // Keep diffs minimal: proposals should change only what the author changed.
+  "format_on_save": "off",
+  "remove_trailing_whitespace_on_save": false,
+  "file_types": {
+    "HTML": ["*.njk"],
+    "JSONC": [".zed/*.json"]
+  },
+  "languages": {
+    "Markdown": {
+      "soft_wrap": "editor_width"
+    }
+  }
+}

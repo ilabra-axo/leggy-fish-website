@@ -39,6 +39,12 @@ npm run check      # links, page weight, NIP-05 file, source mapping
 npm run serve      # local preview with live reload
 ```
 
+Always use `npm run …`, never `npx eleventy`. The package named `eleventy` on npm is
+not the generator, and `npx` will fetch it if the local install is missing.
+
+In Zed, the same commands are tasks (`task: spawn`), including the clean install the
+deployer runs.
+
 Builds are reproducible: the same commit produces byte-identical `_site/`. Nothing
 reads the clock; the commit is stamped into `/build.json` and each page's
 `leggy:commit` meta.
