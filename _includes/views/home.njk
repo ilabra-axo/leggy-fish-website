@@ -1,0 +1,42 @@
+{%- set map = collections.projects | lineage({ next_adaptation: next_adaptation, upstream: upstream }) %}
+<section class="planes">
+  <div class="plane a" style="background:#E9638D;color:#161412">
+    <h1>{{ title }}</h1>
+    <div class="lede">{{ content | safe }}</div>
+  </div>
+  <div class="plane b" style="background:#D9950C;color:#161412">
+    <p class="mono" style="font-size:13px">We live on Nostr</p>
+    <div class="facts">
+      <span style="word-break:break-all">{{ org.npub }}</span>
+      <span>nip-05 · {{ org.nip05 }}</span>
+      <a href="/portfolio/relay/" style="border-top:1px solid #161412;padding-top:8px">Visit the relay station</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lineage-band">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="small" style="margin-bottom:8px">{{ lineage_plate }}</p><h2>{{ lineage_title }}</h2></div>
+      <p>{{ lineage_text }}</p>
+    </div>
+    <div class="mapbox"><div class="map" style="width:{{ map.width }}px">
+      {%- for b in map.bands %}
+      <div class="band-bg" style="top:{{ b.top }}px;width:{{ map.width }}px;background:{{ b.bg }}"></div>
+      <div class="band-lbl" style="top:{{ b.top + 14 }}px">{{ b.name }}<br><span>{{ b.sub }}</span></div>
+      {%- endfor %}
+      <div class="spine"></div>
+      {%- for br in map.branches %}
+      <div class="branch" style="top:{{ br.y - 2 }}px;width:{{ br.width }}px"></div><div class="joint" style="top:{{ br.y - 9 }}px"></div>
+      {%- endfor %}
+      {%- for c in map.cards %}
+      {%- if c.kind == "project" %}
+      <a class="stn" href="{{ c.url }}" style="left:{{ c.x }}px;top:{{ c.y }}px"><span class="pict" aria-hidden="true" style="--bg:{{ c.color }};--fg:{{ c | textColor }}"></span><span><b>{{ c.name }}</b><small>{{ c.short }}</small></span></a>
+      {%- else %}
+      <div class="stn {{ c.kind }}" style="left:{{ c.x }}px;top:{{ c.y }}px;background:{{ c.bandBg }}"><span><b>{{ c.name }}</b><small>{{ c.short }}</small></span></div>
+      {%- endif %}
+      {%- endfor %}
+    </div></div>
+    <p class="mapnote">{{ lineage_note }}</p>
+  </div>
+</section>

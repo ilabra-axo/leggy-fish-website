@@ -1,0 +1,43 @@
+{%- set fg = { text: text } | textColor %}
+<section class="wrap" style="border-bottom:1px solid var(--ink)">
+  <p class="crumb" style="padding-top:20px"><a href="/">{{ org.name }}</a> / <a href="/portfolio/">portfolio</a></p>
+  <div class="psign"><span class="pict" role="img" aria-label="{{ name }} pictogram" style="--bg:{{ color }};--fg:{{ fg }}"></span><div><h1>{{ name }}</h1><p class="small" style="margin-top:8px">{{ habitat }} · {{ state }}</p></div>
+    <span class="lineno"><span class="bullet" style="background:{{ color }};color:{{ fg }}">{{ line }}</span>Line {{ line }}</span></div>
+</section>
+
+<section class="planes" style="min-height:360px">
+  <div class="plane a" style="background:{{ color }};color:{{ fg }}"><h1 style="font-size:clamp(36px,4.6vw,66px)">{{ title }}</h1><div class="lede">{{ content | safe }}</div></div>
+  <div class="plane b" style="background:var(--paper2);color:var(--ink);border-bottom:1px solid var(--ink)">
+    <p class="mono" style="font-size:13px">What it is</p><p style="font-size:20px;line-height:1.45">{{ what }}</p>
+    {%- if station_address %}
+    <div class="facts">{% for s in org.shoal %}<span>{{ s }}</span>{% endfor %}<span>nip-05 · {{ org.nip05 }}</span></div>
+    {%- else %}
+    <div class="facts"><a href="{{ org.code_url }}">Code ↗</a></div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="head"><div><p class="small" style="margin-bottom:8px">The line</p><h2>Its stops.</h2></div><p>The order things happen in, as signed events where there is one.</p></div>
+  <div class="line" style="--lc:{{ color }}"><ol>{% for s in stops %}<li><i aria-hidden="true"></i><b>{{ s[0] }}</b><span>{{ s[1] }}</span></li>{% endfor %}</ol></div>
+</div></section>
+
+<section class="band tint"><div class="wrap two">
+  <div class="main">
+    <div class="head" style="margin-bottom:20px"><div><p class="small" style="margin-bottom:8px">Salidas · departures</p><h2>Leaving now.</h2></div></div>
+    <div class="tbl"><table class="board" data-board="{{ board | json }}"><thead><tr><th>hora</th><th>event</th><th>kind</th><th>estado</th></tr></thead><tbody>
+      {%- for e in board %}<tr><td>--:--:--</td><td>{{ e[0] }}</td><td style="color:var(--mute)">{{ e[1] }}</td><td>relayed</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+  <aside><p><i>Sample board.</i> Rows are illustrative until wired to the live relay; the layout is what it will read.</p><p>ACN events are drafts; their kind numbers come with the NIP.</p></aside>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div class="main">
+    <div class="head" style="margin-bottom:20px"><div><p class="small" style="margin-bottom:8px">Field notes</p><h2>What holds.</h2></div></div>
+    <ul class="facts-list">{% for f in facts %}<li>{{ f }}</li>{% endfor %}</ul>
+  </div>
+  <aside><p class="mono" style="font-size:13px;color:var(--mute)">Other stations</p><div class="next">
+    {%- for o in collections.projects %}{% if o.url != page.url %}<a href="{{ o.url }}"><span class="pict" aria-hidden="true" style="--bg:{{ o.data.color }};--fg:{{ o.data | textColor }};width:36px;height:36px"></span><b>{{ o.data.name }}</b></a>{% endif %}{% endfor %}
+  </div></aside>
+</div></section>

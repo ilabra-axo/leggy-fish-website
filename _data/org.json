@@ -1,0 +1,11 @@
+{
+  "name": "leggy.fish",
+  "url": "https://leggy.fish",
+  "tagline": "Red Nostr · leggy.fish",
+  "footer_line": "Fish grew legs once. It worked out.",
+  "npub": "npub1[YOUR-NPUB]",
+  "pubkey": "",
+  "nip05": "_@leggy.fish",
+  "shoal": ["wss://relay.leggy.fish"],
+  "code_url": "https://github.com/"
+}

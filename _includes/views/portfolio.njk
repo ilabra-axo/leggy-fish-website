@@ -1,0 +1,13 @@
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="small" style="margin-bottom:8px">{{ plate }}</p><h2>{{ title }}</h2></div>
+      <div class="intro">{{ content | safe }}</div>
+    </div>
+    <div class="tbl"><table class="idx"><thead><tr><th></th><th>project</th><th>what it is</th><th>habitat</th><th>state</th></tr></thead><tbody>
+      {%- for p in collections.projects %}
+      <tr><td style="width:48px"><span class="pict" aria-hidden="true" style="--bg:{{ p.data.color }};--fg:{{ p.data | textColor }};width:36px;height:36px"></span></td><td class="n"><a href="{{ p.url }}">{{ p.data.name }}</a></td><td class="d">{{ p.data.what }}</td><td class="h">{{ p.data.habitat | bandName }}</td><td class="s">{{ p.data.state }}</td></tr>
+      {%- endfor %}
+    </tbody></table></div>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{%- set pageTitle = (name + " — " + org.name) if view == "project" else (org.name if view == "home" else (title | replace(".", "")) + " — " + org.name) %}
+<title>{{ pageTitle }}</title>
+{%- if build.preview %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}
+{#- Lets the editor app map "this page" to the file that holds its words. #}
+<meta name="leggy:source" content="{{ page.inputPath | replace('./', '') }}">
+<meta name="leggy:commit" content="{{ build.commit }}">
+<link rel="icon" href="/assets/fish.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+{%- if build.preview %}
+<div class="preview-bar" role="note"><div class="wrap"><b>Preview</b><span>{% if build.proposal %}{% if build.proposalUrl %}<a href="{{ build.proposalUrl }}">{{ build.proposal }}</a>{% else %}{{ build.proposal }}{% endif %} · {% endif %}not live yet</span></div></div>
+{%- endif %}
+<div class="strip"><div class="wrap"><span>{{ org.tagline }}</span><span>UTC <span id="clock">--:--:--</span></span></div></div>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="pict" style="--bg:#BE024C" aria-hidden="true"></span><b>{{ org.name }}</b></a>
+    <nav class="top" aria-label="Site">
+      {%- for item in [["home", "/", "Lineage"], ["portfolio", "/portfolio/", "Portfolio"], ["people", "/people/", "People"], ["join", "/join/", "Join"]] %}
+      <a href="{{ item[1] }}"{% if section == item[0] %} aria-current="page"{% endif %}>{{ item[2] }}</a>
+      {%- endfor %}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% include "views/" + view + ".njk" %}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="display:flex;align-items:center;gap:14px"><span class="pict" style="--bg:#BE024C" aria-hidden="true"></span><span class="mono" style="font-size:13px;line-height:1.6">{{ org.name }}<br>{{ org.footer_line }}</span></div>
+    <nav aria-label="Footer"><a href="/portfolio/">portfolio</a><a href="/portfolio/relay/">relay</a><a href="{{ org.code_url }}">code</a><a href="/imprint/">imprint</a></nav>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

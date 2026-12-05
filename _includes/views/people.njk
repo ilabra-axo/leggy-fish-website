@@ -1,0 +1,14 @@
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="small" style="margin-bottom:8px">{{ plate }}</p><h2>{{ title }}</h2></div>
+      <div class="intro">{{ content | safe }}</div>
+    </div>
+    <div class="grid3">
+      {%- for p in collections.people %}
+      <article class="person"><span class="pict ph" style="--bg:{{ p.data.color }}" role="img" aria-label="Pictogram for {{ p.data.name }}"></span><h3>{{ p.data.name }}</h3><span class="role">{{ p.data.role }}</span><div class="bio">{{ p.content | safe }}</div><span class="small">{% if p.data.handle %}{{ p.data.handle }}@leggy.fish{% else %}npub1[…]{% endif %}</span></article>
+      {%- endfor %}
+      <article class="person open"><span class="ph" style="display:block;border:1px dashed var(--ink);border-radius:16%" aria-hidden="true"></span><h3>You?</h3><span class="role">{{ open_role }}</span><p>Your pictogram is drawn when you join. <a href="/join/">How to join</a></p></article>
+    </div>
+  </div>
+</section>

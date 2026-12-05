@@ -1,0 +1,22 @@
+{
+  "name": "leggy-fish-website",
+  "private": true,
+  "version": "0.1.0",
+  "description": "The leggy.fish website. Words live in content/; everything else is plumbing.",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "eleventy",
+    "build:preview": "LEGGY_ENV=preview eleventy",
+    "serve": "eleventy --serve",
+    "check": "node scripts/check.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@fontsource/archivo": "5.3.0",
+    "@fontsource/eb-garamond": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0"
+  }
+}
