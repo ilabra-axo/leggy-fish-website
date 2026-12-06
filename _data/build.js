@@ -26,8 +26,9 @@ const env = process.env.LEGGY_ENV === "preview" ? "preview" : "production";
 export default {
   env,
   preview: env === "preview",
-  // Set by the deployer / preview bot; falls back to the local checkout.
-  commit: process.env.LEGGY_COMMIT || commitFromGit() || "uncommitted",
+  // SOURCE_COMMIT: proposed reserved variable from the hosting service's build
+  // executor. LEGGY_COMMIT: manual override. Otherwise the local checkout.
+  commit: process.env.SOURCE_COMMIT || process.env.LEGGY_COMMIT || commitFromGit() || "uncommitted",
   // Shown on preview builds so nobody mistakes a preview for the live site.
   proposal: process.env.LEGGY_PROPOSAL_TITLE || "",
   proposalUrl: process.env.LEGGY_PROPOSAL_URL || "",

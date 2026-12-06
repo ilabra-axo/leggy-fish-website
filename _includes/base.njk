@@ -12,7 +12,7 @@
 <meta name="leggy:source" content="{{ page.inputPath | replace('./', '') }}">
 <meta name="leggy:commit" content="{{ build.commit }}">
 <link rel="icon" href="/assets/fish.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="{{ 'site.css' | asset }}">
 </head>
 <body>
 
@@ -41,6 +41,6 @@
     <nav aria-label="Footer"><a href="/portfolio/">portfolio</a><a href="/portfolio/relay/">relay</a><a href="{{ org.code_url }}">code</a><a href="/imprint/">imprint</a></nav>
   </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="{{ 'site.js' | asset }}" defer></script>
 </body>
 </html>

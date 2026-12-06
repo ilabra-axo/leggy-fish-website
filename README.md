@@ -49,12 +49,13 @@ Builds are reproducible: the same commit produces byte-identical `_site/`. Nothi
 reads the clock; the commit is stamped into `/build.json` and each page's
 `leggy:commit` meta.
 
-### Environment (set by the deployer and preview bot)
+### Environment (set by the hosting service and preview bot)
 
 | Variable | Effect |
 | --- | --- |
 | `LEGGY_ENV=preview` | Adds the Preview bar, `noindex`, and `Disallow: /` in robots.txt |
-| `LEGGY_COMMIT` | Commit stamped into the build (defaults to `git rev-parse HEAD`) |
+| `SOURCE_COMMIT` | Commit stamped into the build, set by the hosting service's build executor (proposed) |
+| `LEGGY_COMMIT` | Manual override; otherwise `git rev-parse HEAD` |
 | `LEGGY_PROPOSAL_TITLE`, `LEGGY_PROPOSAL_URL` | Shown in the Preview bar |
 
 ## Outputs
@@ -63,3 +64,22 @@ reads the clock; the commit is stamped into `/build.json` and each page's
   `handle` and `pubkey` (only valid 64-char hex keys are published).
 - `/build.json`: commit, environment, generator version.
 - Fonts are self-hosted (`@fontsource`); the live site makes no third-party requests.
+- `site.css` and `site.js` are published as `site.<hash>.css` / `site.<hash>.js`, so
+  swapping releases never mixes old and new files. Reference them with `{{ 'site.css' | asset }}`.
+
+## Deployment
+
+The site is deployed by our Nostr-based hosting service, which follows the repo's
+signed NIP-34 state. Its deployment config is sent to the service, not stored here:
+
+```yaml
+repository: nostr://<project-npub>/leggy-fish-website
+ref: refs/heads/main
+build:
+  image: node:24
+  commands: [npm ci, npm run build, npm run check]
+directory: _site
+```
+
+A preview deployment is the same config plus `environment: { LEGGY_ENV: preview }`.
+If `npm run check` fails, the build fails and the live site keeps its last release.

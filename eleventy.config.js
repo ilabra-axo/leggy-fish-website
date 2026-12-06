@@ -1,4 +1,8 @@
 // Engineering-owned. The team edits Markdown under content/; nothing in here.
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+
 const BANDS = [
   { key: "land", name: "Land", sub: "applications", bg: "#F6F1E7" },
   { key: "shore", name: "Shore", sub: "tools", bg: "#EFE7D6" },
@@ -18,7 +22,21 @@ const HEX64 = /^[0-9a-f]{64}$/;
 export default function (eleventyConfig) {
   eleventyConfig.setNunjucksEnvironmentOptions({ autoescape: true, throwOnUndefined: false });
 
-  eleventyConfig.addPassthroughCopy({ assets: "assets" });
+  // CSS and JS are published under content-hashed names (site.<hash>.css), so a
+  // release swap never serves a new page with an old stylesheet or vice versa.
+  // The hash is computed at render time, so live reload picks up edits.
+  const HASHED = ["site.css", "site.js"];
+  const hashedName = (file) => {
+    const hash = crypto.createHash("sha256").update(fs.readFileSync(path.join("assets", file))).digest("hex").slice(0, 10);
+    const ext = path.extname(file);
+    return `${path.basename(file, ext)}.${hash}${ext}`;
+  };
+  eleventyConfig.addFilter("asset", (file) => `/assets/${HASHED.includes(file) ? hashedName(file) : file}`);
+  eleventyConfig.on("eleventy.after", ({ dir }) => {
+    fs.mkdirSync(path.join(dir.output, "assets"), { recursive: true });
+    for (const file of HASHED) fs.copyFileSync(path.join("assets", file), path.join(dir.output, "assets", hashedName(file)));
+  });
+  eleventyConfig.addPassthroughCopy({ "assets/fish.png": "assets/fish.png" });
   // Self-hosted fonts: no third-party requests from the live site.
   for (const [pkg, files] of Object.entries({
     archivo: ["400-normal", "500-normal", "700-normal", "800-normal"],
